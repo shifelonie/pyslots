@@ -1,0 +1,58 @@
+Constants
+
+* MAX_LINES: Maximum number of lines a player can bet on, usually set to 3.
+* MAX_BET / MIN_BET: Range of allowed bets per line, between $1 and $100.
+* ROWS, COLS: Dimensions of the slot machine grid, set to 3x3.
+* symbol_count: Number of times each symbol appears in the symbol pool.
+* symbol_value: Payout multiplier for each symbol when matched.
+
+Function: check_winnings(columns, lines, bet, values)
+
+* Checks each active line to see if all symbols in that line match.
+* Calculates winnings based on the symbol value and bet amount.
+* Returns the total winnings and a list of winning lines.
+
+Function: get_slot_machine_spin(rows, cols, symbols)
+
+* Creates a symbol pool based on symbol_count.
+* Randomly selects symbols to fill each column, ensuring no repeats within a single column.
+* Returns a 2D list representing the slot machine’s columns.
+
+Function: print_slot_machine(columns)
+
+* Displays the slot machine results row by row.
+* Uses "|" as a separator between symbols in each row.
+
+Function: deposit()
+
+* Prompts the player to enter a deposit amount.
+* Validates the input to ensure it is a positive number.
+* Returns the deposited balance.
+
+Function: get_number_of_lines()
+
+* Asks the player to choose the number of lines to bet on, between 1 and 3.
+* Validates that the input is within the allowed range.
+* Returns the chosen number of lines.
+
+Function: get_bet()
+
+* Asks the player to enter the bet amount per line.
+* Validates that the amount is within the allowed range.
+* Returns the bet amount per line.
+
+Function: spin(balance)
+
+* Runs one round of the game:
+  * Gets the chosen number of lines and bet amount.
+  * Checks if the balance is sufficient.
+  * Spins the slot machine and shows the results.
+  * Calculates and displays winnings.
+* Returns the net change in balance, which is winnings minus total bet.
+
+Function: main()
+
+* Starts the game by asking for a deposit.
+* Runs the main loop where the player can spin or quit.
+* Updates the balance after each round.
+* Shows the final balance when the player quits.
